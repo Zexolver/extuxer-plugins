@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["plugins/*"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Zexolver/extuxer-plugins"
+
+[workspace.dependencies]
+extuxer = { git = "https://github.com/Zexolver/extuxer" }
+
+# Small plugins: they're downloaded and loaded into every client.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
